@@ -14,7 +14,10 @@ from pathlib import Path
 import os
 from datetime import timedelta
 from dotenv import load_dotenv
-load_dotenv()
+BASE_DIR = Path(__file__).resolve().parent.parent
+print(BASE_DIR)
+load_dotenv(BASE_DIR / '.env')
+print("!!! TEST: Is DB_USER loaded?", os.getenv("DB_USER"))
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
